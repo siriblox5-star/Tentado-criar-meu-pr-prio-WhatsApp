@@ -1,5 +1,5 @@
 
-name: Deploy SoJoApp to GitHub Pages
+name: Deploy SoJoApp
 
 on:
   push:
@@ -19,15 +19,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Baixar repositório
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configurar GitHub Pages
+      - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
-      - name: Preparar arquivos
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
@@ -36,12 +37,9 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     runs-on: ubuntu-latest
     needs: build
-
     steps:
-      - name: Publicar SoJoApp
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
